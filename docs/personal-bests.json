@@ -1,6 +1,6 @@
 {
   "source": "Intervals.icu",
-  "syncedAt": "2026-11-21T12:39:14.760Z",
+  "syncedAt": "2026-11-22T02:26:56.520Z",
   "records": [
     {
       "sport": "Run",
@@ -17,6 +17,14 @@
       "date": "2026-06-23",
       "activityUrl": "https://intervals.icu/activities/i159650586",
       "stravaUrl": "https://www.strava.com/activities/19034728721"
+    },
+    {
+      "sport": "Run",
+      "event": "halfMarathon",
+      "value": 6534,
+      "date": "2026-11-22",
+      "activityUrl": "https://intervals.icu/activities/i213034211",
+      "stravaUrl": "https://www.strava.com/activities/21078149273"
     },
     {
       "sport": "Ride",
@@ -358,6 +366,15 @@
       "startTime": "13:21:50",
       "activityUrl": "https://intervals.icu/activities/i203433698",
       "stravaUrl": "https://www.strava.com/activities/20787153951"
+    },
+    {
+      "sport": "Run",
+      "event": "halfMarathon",
+      "value": 6534,
+      "date": "2026-11-22",
+      "startTime": "08:31:23",
+      "activityUrl": "https://intervals.icu/activities/i213034211",
+      "stravaUrl": "https://www.strava.com/activities/21078149273"
     }
   ]
 }

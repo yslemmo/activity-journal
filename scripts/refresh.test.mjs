@@ -50,7 +50,7 @@ test('刷新复用缓存、只在内容或北京时间日期改变时重绘，�
     return node;
   }
   const groups = new Map(['.metric-value', '.metric-note', '[data-metric]'].map(selector =>
-    [selector, Array.from({length:3}, (_, index) => element(selector + index))]));
+    [selector, Array.from({length:selector === '[data-metric]' ? 3 : 4}, (_, index) => element(selector + index))]));
   groups.set('[data-activity-view]', ['month','year'].map(view => {
     const toggle = element('activity-view-' + view);
     toggle.dataset.activityView = view;
@@ -87,8 +87,8 @@ test('刷新复用缓存、只在内容或北京时间日期改变时重绘，�
   const status = element('#sync-status');
   const refresh = async () => { intervals[0].callback(); await setImmediate(); };
 
-  assert.equal(element('.metric-value1').innerHTML, '1:00:00');
-  assert.equal(element('.metric-note1').textContent, '时 : 分 : 秒');
+  assert.equal(element('.metric-value2').innerHTML, '1:00:00');
+  assert.equal(element('.metric-note2').textContent, '时 : 分 : 秒');
   assert.equal(element('#recent-records-title').textContent, '最近一周');
   assert.match(element('.recent-summary').innerHTML, /累计爬升/);
   assert.doesNotMatch(element('.recent-summary').innerHTML, /undefined/);

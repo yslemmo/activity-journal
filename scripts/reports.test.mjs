@@ -191,3 +191,13 @@ test('图片生成失败可重试；更改周期和刷新使旧预览失效，�
   assert.equal(element('report-download').href, undefined);
   assert.equal(revoked.length, 1);
 });
+
+
+test('骑行月报可合并虚拟骑行并累计爬升', () => {
+  const data = fixture([activity('2024-02-01', {sport:'Ride', elevationGain:120}), activity('2024-02-02', {sport:'VirtualRide', elevationGain:30}), activity('2024-02-03', {sport:'Run', elevationGain:900})]);
+  const combined = createReport(data, 'month', '2024-02', today, 'combined');
+  assert.equal(combined.count, 2);
+  assert.equal(combined.elevationGain, 150);
+  assert.equal(combined.activeDays, 2);
+  assert.equal(createReport(data, 'year', '2024', today, 'ride').count, 1);
+});

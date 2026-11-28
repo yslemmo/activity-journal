@@ -1,6 +1,6 @@
 // 跟随 app.js 自身的 ?v= 版本号加载依赖，避免改动后浏览器仍用缓存的旧模块。
 const version = new URL(import.meta.url).searchParams.get('v');
-const {createJournal, createRecentSection, beijingDate, formatTime, formatDistance, validateData, syncTimestamp, renderGearLibrary, renderDayRecords, renderYearOptions, renderSportFilter, availableYears, dayMetricState, describeDay, dayStateLabels} = await import('./journal.mjs' + (version ? '?v=' + version : ''));
+const {createJournal, createRecentSection, beijingDate, formatTime, formatDistance, formatLoad, validateData, syncTimestamp, renderGearLibrary, renderDayRecords, renderYearOptions, renderSportFilter, availableYears, dayMetricState, describeDay, dayStateLabels} = await import('./journal.mjs' + (version ? '?v=' + version : ''));
 const {sportLabel} = await import('./activity-data.mjs' + (version ? '?v=' + version : ''));
 const {initializeHistory} = await import('./history.mjs' + (version ? '?v=' + version : ''));
 const {renderCalendar, moveCalendarDate} = await import('./calendar.mjs' + (version ? '?v=' + version : ''));
@@ -175,7 +175,7 @@ function renderJournal() {
     status:journal.recentStatus,
     cards:journal.cards,
   });
-  const {period, distance, duration, activities, activeDays, missingDistance, unavailableCount} = journal;
+  const {period, distance, duration, activities, activeDays, missingDistance, unavailableCount, elevationGain, missingElevation} = journal;
   const pretty = date => date.replaceAll('-', '.');
   const rangeLabel = range === 'recent' ? '最近一年' : range + ' 年';
   document.querySelector('.overview-range').textContent = rangeLabel;
@@ -187,14 +187,17 @@ function renderJournal() {
   document.getElementById('sport-filter-status').textContent = sport ? '已筛选：' + sportLabel(sport) + ' · ' + activities.length + ' 次' : '';
   const values = document.querySelectorAll('.metric-value');
   values[0].innerHTML = (distance === null ? '—' : formatDistance(distance)) + '<small>km</small>';
-  values[1].innerHTML = formatTime(duration);
-  values[1].setAttribute('aria-label', Math.floor(duration / 3600) + ' 小时 ' + Math.floor(duration % 3600 / 60) + ' 分 ' + duration % 60 + ' 秒');
-  values[2].innerHTML = activities.length + '<small>次</small>';
+  values[1].innerHTML = (elevationGain === null ? '—' : formatLoad(elevationGain)) + '<small>m</small>';
+  values[2].innerHTML = formatTime(duration);
+  values[2].setAttribute('aria-label', Math.floor(duration / 3600) + ' 小时 ' + Math.floor(duration % 3600 / 60) + ' 分 ' + duration % 60 + ' 秒');
+  values[3].innerHTML = activities.length + '<small>次</small>';
   const notes = document.querySelectorAll('.metric-note');
   notes[0].textContent = missingDistance ? missingDistance + ' 次距离未提供' : '';
   notes[0].hidden = !missingDistance;
-  notes[1].textContent = '时 : 分 : 秒';
-  notes[2].textContent = activeDays + ' 个活跃日' + (unavailableCount ? ' · ' + unavailableCount + ' 条详情不可读取' : '');
+  notes[1].textContent = missingElevation ? missingElevation + ' 次爬升未提供' : '';
+  notes[1].hidden = !missingElevation;
+  notes[2].textContent = '时 : 分 : 秒';
+  notes[3].textContent = activeDays + ' 个活跃日' + (unavailableCount ? ' · ' + unavailableCount + ' 条详情不可读取' : '');
   grid.innerHTML = journal.cells;
   document.querySelector('.heatmap').style.setProperty('--columns', journal.columns);
   document.querySelector('.month-labels').innerHTML = journal.monthLabels;

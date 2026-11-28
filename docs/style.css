@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 28px;disp
 .year-aside{display:flex;align-items:baseline;gap:6px;flex-shrink:0;font-variant-numeric:tabular-nums}
 .year-number{font-size:1rem;font-weight:600;color:var(--text)}
 .year-label{font-size:.75rem;color:var(--muted)}
-.metrics{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:20px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .metric{min-width:0;padding-left:20px;border-left:1px solid var(--line)}
 .metric:first-child{padding-left:0;border-left:0}
 .metric-label{font-size:.75rem;color:var(--muted);margin-bottom:6px}
@@ -117,8 +117,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 28px;disp
   .year-label{font-size:.6875rem}
   .metrics{grid-template-columns:1fr 1fr;gap:16px 12px}
   .metric{padding-left:12px}
-  .metric:first-child{grid-column:1/-1;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .metric:nth-child(2){padding-left:0;border-left:0}
+  .metric:first-child{grid-column:auto;padding-bottom:0;border-bottom:0}
+  .metric:nth-child(3){padding-left:0;border-left:0}
   .metric-value{font-size:1.5rem}
   .metric-value.primary{font-size:2rem}
   .metric-note{font-size:.75rem}

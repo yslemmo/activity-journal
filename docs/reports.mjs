@@ -1,5 +1,5 @@
 const version = new URL(import.meta.url).searchParams.get('v');
-const {beijingDate, availableYears, createJournal, formatTime, formatDistance, formatLoad} = await import('./journal.mjs' + (version ? '?v=' + version : ''));
+const {beijingDate, availableYears, createJournal, formatTime, formatDistance, formatLoad, summarizeElevation} = await import('./journal.mjs' + (version ? '?v=' + version : ''));
 const {sportLabel, summarizeActivities} = await import('./activity-data.mjs' + (version ? '?v=' + version : ''));
 const pretty = date => date.replaceAll('-', '.');
 const reportMetrics = {
@@ -16,7 +16,7 @@ function summarize(records, unknown = false) {
   return unknown ? {...summary, count:null, distanceKm:null, durationSeconds:null, trainingLoad:null} : summary;
 }
 
-export function createReport(data, mode, selection, today = beijingDate()) {
+export function createReport(data, mode, selection, today = beijingDate(), cycling = 'all') {
   if (!['month', 'year'].includes(mode) || !(mode === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/ : /^\d{4}$/).test(selection)) throw new Error('请选择有效的报表周期。');
   const year = selection.slice(0, 4);
   const start = mode === 'month' ? selection + '-01' : year + '-01-01';
@@ -25,7 +25,8 @@ export function createReport(data, mode, selection, today = beijingDate()) {
   const end = fullEnd < today ? fullEnd : today;
   const journal = createJournal(data, today, year);
   const daily = journal.daily.filter(day => day.date >= start && day.date <= end);
-  const records = daily.flatMap(day => day.records);
+  const included = activity => cycling === 'all' || activity.sport === 'Ride' || cycling === 'combined' && activity.sport === 'VirtualRide';
+  const records = daily.flatMap(day => day.records).filter(included);
   const pendingDays = daily.filter(day => day.pending).length;
   const unavailable = daily.reduce((sum, day) => sum + day.unavailable, 0);
   const unknown = !records.length && Boolean(pendingDays || unavailable);
@@ -33,7 +34,7 @@ export function createReport(data, mode, selection, today = beijingDate()) {
   const sports = [...new Set(records.map(activity => activity.sport))].map(sport => ({sport, ...summarize(records.filter(activity => activity.sport === sport))})).sort((a, b) => b.count - a.count || sportLabel(a.sport).localeCompare(sportLabel(b.sport), 'zh-CN'));
   const bucket = (label, days) => {
     const pending = days.some(day => day.pending || day.unavailable);
-    const records = days.flatMap(day => day.records);
+    const records = days.flatMap(day => day.records).filter(included);
     return {label, ...summarize(records, !records.length && pending), incomplete:pending};
   };
   // 横轴只保留已开始的月份／日期，缺失标记仅用于已过时间。
@@ -44,21 +45,25 @@ export function createReport(data, mode, selection, today = beijingDate()) {
       return bucket(String(index + 1), days);
     })
     : daily.map(day => bucket(String(Number(day.date.slice(8))), [day]));
-  const title = mode === 'month' ? year + ' 年 ' + Number(selection.slice(5)) + ' 月运动月报' : year + ' 年运动年报';
+  const kind = cycling === 'all' ? '运动' : '骑行';
+  const title = mode === 'month' ? year + ' 年 ' + Number(selection.slice(5)) + ' 月' + kind + '月报' : year + ' 年' + kind + '年报';
   const notes = ['仅统计可读取记录 · 力量训练不计距离 · 日期按北京时间'];
+  if (cycling === 'combined') notes.push('骑行与虚拟骑行合并统计');
+  if (cycling === 'ride') notes.push('仅统计骑行');
+  if (cycling !== 'all' && summarizeElevation(records).missingElevation) notes.push('爬升未提供 ' + summarizeElevation(records).missingElevation + ' 次');
   if (pendingDays) notes.push('未同步 ' + pendingDays + ' 天，不当作没有运动');
   if (unavailable) notes.push('详情不可读取 ' + unavailable + ' 条，未计入统计');
   if (summary.missingMetrics) notes.push('指标缺失 ' + summary.missingMetrics + ' 次：距离未提供 ' + summary.missingDistance + ' 次，负荷未提供 ' + summary.missingLoad + ' 次');
   return {mode, selection, title, start, end, ongoing:end < fullEnd, syncedAt:data.syncedAt,
-    ...summary,
-    activeDays:unknown ? null : daily.filter(day => day.count).length,
+    ...summary, cycling, ...summarizeElevation(records),
+    activeDays:unknown ? null : daily.filter(day => day.records.some(included)).length,
     pendingDays, unavailable, sports, buckets, notes};
 }
 
 export function reportSummary(report) {
   const distance = report.distanceKm === null ? '未提供' : formatDistance(report.distanceKm) + ' km';
   const sports = report.sports.map(item => `${sportLabel(item.sport)} ${item.count} 次 / ${distanceNumber(item.distanceKm)} km / ${formatTime(item.durationSeconds)} / ${loadNumber(item.trainingLoad)} TL`).join('；');
-  return `${report.title}，${pretty(report.start)} 至 ${pretty(report.end)}${report.ongoing ? '（周期进行中）' : ''}。已记录距离 ${distance}，运动时长 ${report.durationSeconds === null ? '未提供' : formatTime(report.durationSeconds)}，总负荷 ${loadNumber(report.trainingLoad)} TL，运动 ${report.count ?? '未知'} 次，活跃 ${report.activeDays ?? '未知'} 天。${sports ? '各运动统计：' + sports + '。' : ''}${report.notes.join('；')}。`;
+  return `${report.title}，${pretty(report.start)} 至 ${pretty(report.end)}${report.ongoing ? '（周期进行中）' : ''}。已记录距离 ${distance}，运动时长 ${report.durationSeconds === null ? '未提供' : formatTime(report.durationSeconds)}，总负荷 ${loadNumber(report.trainingLoad)} TL，运动 ${report.count ?? '未知'} 次，活跃 ${report.activeDays ?? '未知'} 天。${sports ? '各运动统计：' + sports + '。' : ''}${report.cycling !== 'all' ? '累计爬升 ' + loadNumber(report.elevationGain) + ' m。' : ''}${report.notes.join('；')}。`;
 }
 
 export function drawReport(canvas, report, name, metric = 'distanceKm') {
@@ -85,14 +90,14 @@ export function drawReport(canvas, report, name, metric = 'distanceKm') {
   const metrics = [
     ['时长', report.durationSeconds === null ? '—' : formatTime(report.durationSeconds)],
     ['次数', report.count === null ? '—' : report.count + ' 次'],
-    ['负荷 / TL', loadNumber(report.trainingLoad)],
+    report.cycling === 'all' ? ['负荷 / TL', loadNumber(report.trainingLoad)] : ['累计爬升 / m', loadNumber(report.elevationGain)],
   ];
   metrics.forEach(([label, value], index) => {
     const x = 72 + index * 320;
     text(label, x, 526, 24, '#b5b5b5');
     text(value, x, 579, 43, '#f5f5f5', 600, 295);
   });
-  text('活跃 ' + (report.activeDays ?? '—') + ' 天', 72, 626, 24, '#b5b5b5');
+  text('活跃 ' + (report.activeDays ?? '—') + ' 天' + (report.cycling === 'combined' ? ' · 含虚拟骑行' : ''), 72, 626, 24, '#b5b5b5');
   line(654);
   text((report.mode === 'year' ? '每月' : '每日') + spec.label + ' / ' + spec.unit, 72, 705, 28, '#f5f5f5', 600);
   const value = bucket => metric === 'durationSeconds' && bucket[metric] !== null ? bucket[metric] / 3600
@@ -140,6 +145,7 @@ export function renderReportPanel(data, today = beijingDate()) {
     <form id="report-form" class="report-controls"><div class="history-field"><label for="report-mode">报表类型</label><select id="report-mode"><option value="month">运动月报</option><option value="year">运动年报</option></select></div>
     <div class="history-field" id="report-month-field"><label for="report-month">月份</label><input id="report-month" type="month" required min="${data.period.start.slice(0, 7)}" max="${today.slice(0, 7)}" value="${(data.period.end < today ? data.period.end : today).slice(0, 7)}"></div>
     <div class="history-field" id="report-year-field" hidden><label for="report-year">年份</label><select id="report-year" disabled>${yearOptions(data, today)}</select></div>
+    <div class="history-field"><label for="report-cycling">运动范围</label><select id="report-cycling"><option value="all">全部运动</option><option value="ride">仅骑行</option><option value="combined">骑行与虚拟骑行</option></select></div>
     <div class="history-field"><label for="report-metric">图表指标</label><select id="report-metric">${Object.entries(reportMetrics).map(([key, spec]) => `<option value="${key}">${spec.label}</option>`).join('')}</select></div>
     <button type="submit" id="report-generate">生成分享图片</button></form>
     <p id="report-status" class="report-intro" role="status" aria-live="polite"></p>
@@ -156,6 +162,7 @@ export function initializeReports(initialData, name) {
   const month = document.getElementById('report-month');
   const year = document.getElementById('report-year');
   const metric = document.getElementById('report-metric');
+  const cycling = document.getElementById('report-cycling');
   const result = document.getElementById('report-result');
   const status = document.getElementById('report-status');
   const image = document.getElementById('report-image');
@@ -185,7 +192,7 @@ export function initializeReports(initialData, name) {
     const request = revision;
     generate.disabled = true;
     try {
-      const report = createReport(data, mode.value, mode.value === 'month' ? month.value : year.value, beijingDate());
+      const report = createReport(data, mode.value, mode.value === 'month' ? month.value : year.value, beijingDate(), cycling.value || 'all');
       await document.fonts.ready;
       if (request !== revision) return;
       const canvas = document.createElement('canvas');
@@ -199,7 +206,7 @@ export function initializeReports(initialData, name) {
       document.getElementById('report-summary').textContent = image.alt;
       document.getElementById('report-image-info').textContent = `1080 × ${canvas.height} 像素 · 手机也可长按下方图片保存。`;
       download.href = imageUrl;
-      download.download = '运动' + (report.mode === 'month' ? '月报' : '年报') + '-' + report.selection + '.png';
+      download.download = (report.cycling === 'all' ? '运动' : '骑行') + (report.mode === 'month' ? '月报' : '年报') + '-' + report.selection + '.png';
       result.hidden = false;
       status.textContent = report.title + '已生成，可预览并下载。';
     } catch (error) {

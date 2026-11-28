@@ -382,7 +382,7 @@ export function recentDateRange(endDate, mode = 'rolling') {
   return {start, end, mode};
 }
 
-function summarizeElevation(records) {
+export function summarizeElevation(records) {
   const applicable = records.filter(distanceApplies);
   const available = applicable.filter(activity => activity.elevationGain != null);
   return {
@@ -469,5 +469,5 @@ export function createJournal(data, endDate = data.period.end, range = 'recent',
   padded.forEach((d,i) => {if(d.date.endsWith('-01') && d.date >= period.start && d.date <= period.end) months.push({column:Math.floor(i/7)+1, label:Number(d.date.slice(5,7))+'月'});});
   const monthLabels = months.map((m,i) => '<span style="grid-column:' + m.column + '/' + (months[i+1]?.column ?? columns+1) + '">' + m.label + '</span>').join('');
   const initialDate = daily.findLast(d => d.count > 0)?.date ?? daily.findLast(d => !d.pending)?.date ?? period.end;
-  return {activities, recent, recentSummary:recentSection.summary, recentTitle:recentSection.title, recentStatus:recentSection.status, unavailableCount, unavailableExcluded, period, syncedAt:data.syncedAt, daily, distance, duration, activeDays, missingDistance, missingLoad, missingMetrics, pendingDays:daily.filter(d => d.pending).length, sports, columns, cells, monthLabels, cards:recentSection.cards, initialDate};
+  return {...summarizeElevation(activities), activities, recent, recentSummary:recentSection.summary, recentTitle:recentSection.title, recentStatus:recentSection.status, unavailableCount, unavailableExcluded, period, syncedAt:data.syncedAt, daily, distance, duration, activeDays, missingDistance, missingLoad, missingMetrics, pendingDays:daily.filter(d => d.pending).length, sports, columns, cells, monthLabels, cards:recentSection.cards, initialDate};
 }

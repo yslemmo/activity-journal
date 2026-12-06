@@ -88,6 +88,17 @@ test('事件缺失、未来日期、重复和鉴权或装备失败保持输入�
   for(const since of ['bad','2026-10-28T00:00:00Z']) await assert.rejects(sync({baseData,since}),/增量起点/);
   assert.equal(JSON.stringify(baseData),before);
 });
+test('旧事件详情返回 404 时核对全量列表并发布可读取记录', async () => {
+  const baseData = baseline([record('1', '2020-01-01')]);
+  const client = api([record('2', '2020-01-02')]);
+  let report;
+  const data = await sync({...client, baseData, since,
+    eventActivityIds:[{id:'9', eventTime:Math.floor(now.getTime() / 1000) - 7200}],
+    onReport:value => { report = value; }});
+  assert.equal(data.activities.length, 2);
+  assert.equal(report.mode, 'full');
+  assert.equal(report.staleMissingEvents, 1);
+});
 test('环境配置无需本机凭据文件',async()=>{
   const previous=process.env.INTERVALS_ICU_API_KEY;process.env.INTERVALS_ICU_API_KEY='test-env';
   try{assert.deepEqual(await readConfig(),{INTERVALS_ICU_API_KEY:'test-env'});}finally{if(previous===undefined)delete process.env.INTERVALS_ICU_API_KEY;else process.env.INTERVALS_ICU_API_KEY=previous;}

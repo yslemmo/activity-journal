@@ -13,8 +13,10 @@ export async function fetchAllActivities({config, fetchImpl = fetch, now = new D
   if (!Number.isFinite(now.getTime())) throw new Error('同步时间无效');
   if (since != null && (typeof since !== 'string' || !/Z$/.test(since) || !Number.isFinite(Date.parse(since)) || Date.parse(since) > now.getTime())) throw new Error('增量起点无效');
   if (!Array.isArray(eventActivityIds)) throw new Error('事件活动 ID 无效');
-  let ids;
-  try { ids = [...new Set(eventActivityIds.map(stravaId))]; } catch { throw new Error('事件活动 ID 无效'); }
+  let events;
+  try {
+    events = new Map(eventActivityIds.map(event => [stravaId(event?.id ?? event), event?.eventTime]));
+  } catch { throw new Error('事件活动 ID 无效'); }
   const end = beijingDate(now);
   const previous = baseData ?? {period:{start:'1900-01-01', end}, syncedAt:end + ' 00:00:00 +08:00', activities:[], unavailableActivities:[], gearLibrary:{active:[],retired:[]}};
   validateData(previous);
@@ -25,9 +27,18 @@ export async function fetchAllActivities({config, fetchImpl = fetch, now = new D
   let start = isFull ? '1900-01-01' : shiftDate(beijingDate(new Date(since)), -2);
   const before = Math.floor(now.getTime() / 1000);
   const details = new Map();
-  for (const id of ids) {
+  let staleMissingEvents = 0;
+  for (const [id, eventTime] of events) {
     const record = await client.activity(id);
-    if (!record) throw new Error('Strava 尚无法读取事件活动，稍后重试，未更新数据');
+    if (!record) {
+      if (!Number.isSafeInteger(eventTime) || eventTime <= 0 || before - eventTime < 3600) {
+        throw new Error('Strava 尚无法读取事件活动，稍后重试，未更新数据');
+      }
+      // 旧事件持续返回 404 时核对完整活动列表，避免阻塞后续同步。
+      staleMissingEvents++;
+      start = '1900-01-01';
+      continue;
+    }
     if (stravaId(record.id) !== id) throw new Error('Strava 事件活动关联冲突');
     const normalized = normalizeStravaActivity(record);
     if (normalized.date > end || Date.parse(record.start_date) >= before * 1000) throw new Error('事件活动尚未进入可发布日期范围');
@@ -61,7 +72,7 @@ export async function fetchAllActivities({config, fetchImpl = fetch, now = new D
     corosRecords, strengthSets, window:{oldest:start, end, before}, now});
   merged.data.gearLibrary = intervals.gearLibrary;
   validateData(merged.data);
-  await onReport(merged.report);
+  await onReport({...merged.report, staleMissingEvents});
   await onProfile(profile);
   return merged.data;
 }

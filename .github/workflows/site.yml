@@ -3,6 +3,8 @@ name: Update and publish activity journal
 on:
   repository_dispatch:
     types: [strava-activity-created]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       full:

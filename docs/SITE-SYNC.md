@@ -1,6 +1,6 @@
 # 网站同步说明
 
-自动网站更新完全在云端执行，每日任务已移除网站更新步骤。Strava activity.create 只触发 Cloudflare Worker；Worker 保存事件并调用 GitHub Actions，网站始终发布到 GitHub Pages。配置与恢复见 [WEBHOOK.md](WEBHOOK.md)。
+Strava 新增活动时，Cloudflare Worker 保存事件并触发 GitHub Actions。GitHub Actions 也在每小时第 17 分钟安排一次增量同步，即使没有收到事件也会获取新活动。实际开始时间取决于 GitHub Actions 排队情况。网站发布到 GitHub Pages。配置与恢复见 [WEBHOOK.md](WEBHOOK.md)。
 
 ## 数据与合并
 

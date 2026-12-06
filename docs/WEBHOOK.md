@@ -1,6 +1,6 @@
 # Strava webhook 部署与恢复
 
-网站从 Strava 读取活动主数据，从 Intervals.icu 读取训练负荷、装备和个人最佳成绩，从 `data/strength-sets.json` 读取 COROS 组数。Strava webhook 触发更新；Actions 通过受同步租约保护的 Worker 接口刷新短期访问令牌，Worker 持久保存轮换后的刷新令牌。每日任务不负责网站更新。
+网站从 Strava 读取活动主数据，从 Intervals.icu 读取训练负荷、装备和个人最佳成绩，从 `data/strength-sets.json` 读取 COROS 组数。Strava webhook 触发更新；Actions 通过受同步租约保护的 Worker 接口刷新短期访问令牌，Worker 持久保存轮换后的刷新令牌。GitHub Actions 每小时安排一次增量同步，作为事件派发失效或漏报时的兜底。
 
 ## 1. 准备 Worker
 

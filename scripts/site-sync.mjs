@@ -110,7 +110,8 @@ export async function main(command, env = process.env) {
   const claimPath = join(env.RUNNER_TEMP, 'site-sync-claim.json');
   if (command === 'start') {
     const mode = env.GITHUB_EVENT_NAME === 'push' ? 'publish' : 'sync';
-    const claim = await workerRequest('/sync/start', {runId, mode, force:env.GITHUB_EVENT_NAME === 'workflow_dispatch'}, {env});
+    const force = ['workflow_dispatch', 'schedule'].includes(env.GITHUB_EVENT_NAME);
+    const claim = await workerRequest('/sync/start', {runId, mode, force}, {env});
     await writeFile(claimPath, JSON.stringify(claim));
     await writeFile(env.GITHUB_OUTPUT, 'skip=' + Boolean(claim.skip) + '\n', {flag:'a'});
     return;

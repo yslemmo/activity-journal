@@ -2,14 +2,58 @@
   "sourcePolicyVersion": 2,
   "period": {
     "start": "2021-01-01",
-    "end": "2026-12-01"
+    "end": "2026-12-06"
   },
-  "syncedAt": "2026-12-01 18:56:11 +08:00",
+  "syncedAt": "2026-12-06 08:37:25 +08:00",
   "activities": [
+    {
+      "date": "2026-12-05",
+      "startTime": "08:22:22",
+      "sport": "Ride",
+      "distanceKm": 122.939,
+      "durationSeconds": 19754,
+      "elevationGain": 2363.9,
+      "trainingLoad": 258,
+      "stravaUrl": "https://www.strava.com/activities/21233810411",
+      "activityUrl": "https://intervals.icu/activities/i218492143"
+    },
+    {
+      "date": "2026-12-04",
+      "startTime": "13:57:19",
+      "sport": "Ride",
+      "distanceKm": 109.882,
+      "durationSeconds": 14160,
+      "elevationGain": 659,
+      "trainingLoad": 168,
+      "stravaUrl": "https://www.strava.com/activities/21224170871",
+      "activityUrl": "https://intervals.icu/activities/i218145806"
+    },
+    {
+      "date": "2026-12-03",
+      "startTime": "19:45:52",
+      "sport": "VirtualRide",
+      "distanceKm": 44.3776,
+      "durationSeconds": 4229,
+      "elevationGain": 0,
+      "trainingLoad": 52,
+      "stravaUrl": "https://www.strava.com/activities/21213875997",
+      "activityUrl": "https://intervals.icu/activities/i217787707"
+    },
+    {
+      "date": "2026-12-02",
+      "startTime": "17:56:33",
+      "sport": "Run",
+      "distanceKm": 5.018800000000001,
+      "durationSeconds": 1464,
+      "elevationGain": 5,
+      "trainingLoad": 43,
+      "stravaUrl": "https://www.strava.com/activities/21199787641",
+      "activityUrl": "https://intervals.icu/activities/i217283365"
+    },
     {
       "date": "2026-12-01",
       "startTime": "17:48:18",
-      "sport": "VirtualRide",
+      "sport": "Ride",
       "distanceKm": 34.2294,
       "durationSeconds": 3905,
       "elevationGain": 0,
@@ -243,7 +287,7 @@
       "distanceKm": 6.0115,
       "durationSeconds": 1790,
       "elevationGain": 0,
-      "trainingLoad": 43,
+      "trainingLoad": 50,
       "stravaUrl": "https://www.strava.com/activities/20735934200",
       "activityUrl": "https://intervals.icu/activities/i201836241"
     },
@@ -386,7 +430,7 @@
       "distanceKm": 5.0282,
       "durationSeconds": 1354,
       "elevationGain": 1,
-      "trainingLoad": 42,
+      "trainingLoad": 46,
       "stravaUrl": "https://www.strava.com/activities/20514434337",
       "activityUrl": "https://intervals.icu/activities/i195413533"
     },
@@ -5954,12 +5998,12 @@
       {
         "name": "迪卡侬EDRcf V2",
         "type": "Bike",
-        "distanceKm": 12582.354,
+        "distanceKm": 12948.27,
         "components": [
           {
             "name": "Rival飞轮",
             "type": "Cassette",
-            "distanceKm": 12545.43,
+            "distanceKm": 12822.64,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -5969,27 +6013,27 @@
           {
             "name": "后胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 1966.6888000000001,
+            "distanceKm": 2243.8977999999997,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1003.31875
+              "distanceKm": 1280.5278
             }
           },
           {
             "name": "前胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 4399.2285,
+            "distanceKm": 4676.4375,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1003.3185
+              "distanceKm": 1280.5275
             }
           },
           {
             "name": "Rival链条",
             "type": "Chain",
-            "distanceKm": 12545.43,
+            "distanceKm": 12822.64,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -5999,25 +6043,25 @@
           {
             "name": "RCR锁鞋",
             "type": "CyclingShoes",
-            "distanceKm": 10061.32,
+            "distanceKm": 10338.53,
             "replacement": null
           },
           {
             "name": "左",
             "type": "Cleats",
-            "distanceKm": 10061.32,
+            "distanceKm": 10338.53,
             "replacement": null
           },
           {
             "name": "右",
             "type": "Cleats",
-            "distanceKm": 1003.31875,
+            "distanceKm": 1280.5278,
             "replacement": null
           },
           {
             "name": "清洗链条",
             "type": "Drivetrain",
-            "distanceKm": 206.57112,
+            "distanceKm": 483.78020000000004,
             "replacement": null
           }
         ]

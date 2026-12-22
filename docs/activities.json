@@ -4,8 +4,19 @@
     "start": "2021-01-01",
     "end": "2026-12-22"
   },
-  "syncedAt": "2026-12-22 16:59:32 +08:00",
+  "syncedAt": "2026-12-22 19:17:12 +08:00",
   "activities": [
+    {
+      "date": "2026-12-22",
+      "startTime": "18:18:51",
+      "sport": "Run",
+      "distanceKm": 10.0106,
+      "durationSeconds": 3141,
+      "elevationGain": 5,
+      "trainingLoad": 79,
+      "stravaUrl": "https://www.strava.com/activities/21430087204",
+      "activityUrl": "https://intervals.icu/activities/i226307308"
+    },
     {
       "date": "2026-12-20",
       "startTime": "15:30:10",

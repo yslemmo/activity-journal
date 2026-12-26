@@ -1,6 +1,6 @@
 {
   "source": "Intervals.icu",
-  "syncedAt": "2026-12-26T00:05:46.786Z",
+  "syncedAt": "2026-12-26T03:04:01.952Z",
   "records": [
     {
       "sport": "Run",
@@ -13,18 +13,18 @@
     {
       "sport": "Run",
       "event": "run10k",
-      "value": 2801,
-      "date": "2026-06-23",
-      "activityUrl": "https://intervals.icu/activities/i159650586",
-      "stravaUrl": "https://www.strava.com/activities/19034728721"
+      "value": 2751,
+      "date": "2026-12-26",
+      "activityUrl": "https://intervals.icu/activities/i227844100",
+      "stravaUrl": "https://www.strava.com/activities/21468679818"
     },
     {
       "sport": "Run",
       "event": "halfMarathon",
-      "value": 6534,
-      "date": "2026-11-22",
-      "activityUrl": "https://intervals.icu/activities/i213034211",
-      "stravaUrl": "https://www.strava.com/activities/21078149273"
+      "value": 5887,
+      "date": "2026-12-26",
+      "activityUrl": "https://intervals.icu/activities/i227844100",
+      "stravaUrl": "https://www.strava.com/activities/21468679818"
     },
     {
       "sport": "Ride",
@@ -375,6 +375,24 @@
       "startTime": "08:31:23",
       "activityUrl": "https://intervals.icu/activities/i213034211",
       "stravaUrl": "https://www.strava.com/activities/21078149273"
+    },
+    {
+      "sport": "Run",
+      "event": "run10k",
+      "value": 2751,
+      "date": "2026-12-26",
+      "startTime": "09:12:17",
+      "activityUrl": "https://intervals.icu/activities/i227844100",
+      "stravaUrl": "https://www.strava.com/activities/21468679818"
+    },
+    {
+      "sport": "Run",
+      "event": "halfMarathon",
+      "value": 5887,
+      "date": "2026-12-26",
+      "startTime": "09:12:17",
+      "activityUrl": "https://intervals.icu/activities/i227844100",
+      "stravaUrl": "https://www.strava.com/activities/21468679818"
     }
   ]
 }

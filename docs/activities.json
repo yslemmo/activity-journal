@@ -4,8 +4,19 @@
     "start": "2021-01-01",
     "end": "2026-12-29"
   },
-  "syncedAt": "2026-12-29 11:00:06 +08:00",
+  "syncedAt": "2026-12-29 18:26:42 +08:00",
   "activities": [
+    {
+      "date": "2026-12-29",
+      "startTime": "18:17:36",
+      "sport": "VirtualRide",
+      "distanceKm": 0.0225,
+      "durationSeconds": 374,
+      "elevationGain": 0,
+      "trainingLoad": 1,
+      "stravaUrl": "https://www.strava.com/activities/21506838678",
+      "activityUrl": "https://intervals.icu/activities/i229302324"
+    },
     {
       "date": "2026-12-26",
       "startTime": "15:23:58",
@@ -6141,12 +6152,12 @@
       {
         "name": "迪卡侬EDRcf V2",
         "type": "Bike",
-        "distanceKm": 13147.953,
+        "distanceKm": 13147.999,
         "components": [
           {
             "name": "Rival飞轮",
             "type": "Cassette",
-            "distanceKm": 13145.281,
+            "distanceKm": 13145.304,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -6156,27 +6167,27 @@
           {
             "name": "后胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 2566.5395,
+            "distanceKm": 2566.5625,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1603.1695
+              "distanceKm": 1603.1925
             }
           },
           {
             "name": "前胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 4999.0795,
+            "distanceKm": 4999.1025,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1603.1695
+              "distanceKm": 1603.1925
             }
           },
           {
             "name": "Rival链条",
             "type": "Chain",
-            "distanceKm": 13145.281,
+            "distanceKm": 13145.304,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -6186,25 +6197,25 @@
           {
             "name": "RCR锁鞋",
             "type": "CyclingShoes",
-            "distanceKm": 10661.171,
+            "distanceKm": 10661.194,
             "replacement": null
           },
           {
             "name": "左",
             "type": "Cleats",
-            "distanceKm": 10661.171,
+            "distanceKm": 10661.194,
             "replacement": null
           },
           {
             "name": "右",
             "type": "Cleats",
-            "distanceKm": 1603.1694,
+            "distanceKm": 1603.1924,
             "replacement": null
           },
           {
             "name": "清洗链条",
             "type": "Drivetrain",
-            "distanceKm": 806.42194,
+            "distanceKm": 806.44494,
             "replacement": null
           }
         ]

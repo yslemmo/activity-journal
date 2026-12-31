@@ -4,7 +4,7 @@
     "start": "2021-01-01",
     "end": "2026-12-31"
   },
-  "syncedAt": "2026-12-31 10:47:57 +08:00",
+  "syncedAt": "2026-12-31 19:05:12 +08:00",
   "activities": [
     {
       "date": "2026-12-29",
@@ -6163,12 +6163,12 @@
       {
         "name": "迪卡侬EDRcf V2",
         "type": "Bike",
-        "distanceKm": 13247.41,
+        "distanceKm": 13247.387,
         "components": [
           {
             "name": "Rival飞轮",
             "type": "Cassette",
-            "distanceKm": 13195.023,
+            "distanceKm": 13195,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -6178,27 +6178,27 @@
           {
             "name": "后胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 2616.2815,
+            "distanceKm": 2616.2585,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1652.9115
+              "distanceKm": 1652.8885
             }
           },
           {
             "name": "前胎（米其林PowerCup）",
             "type": "Tyre",
-            "distanceKm": 5048.8215,
+            "distanceKm": 5048.7985,
             "replacement": {
               "status": "available",
               "date": "2026-11-02",
-              "distanceKm": 1652.9115
+              "distanceKm": 1652.8885
             }
           },
           {
             "name": "Rival链条",
             "type": "Chain",
-            "distanceKm": 13195.023,
+            "distanceKm": 13195,
             "replacement": {
               "status": "missing-reminder",
               "date": null,
@@ -6208,25 +6208,25 @@
           {
             "name": "RCR锁鞋",
             "type": "CyclingShoes",
-            "distanceKm": 10710.913,
+            "distanceKm": 10710.89,
             "replacement": null
           },
           {
             "name": "左",
             "type": "Cleats",
-            "distanceKm": 10710.913,
+            "distanceKm": 10710.89,
             "replacement": null
           },
           {
             "name": "右",
             "type": "Cleats",
-            "distanceKm": 1652.9114,
+            "distanceKm": 1652.8883999999998,
             "replacement": null
           },
           {
             "name": "清洗链条",
             "type": "Drivetrain",
-            "distanceKm": 856.164,
+            "distanceKm": 856.141,
             "replacement": null
           }
         ]

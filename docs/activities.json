@@ -4,8 +4,19 @@
     "start": "2021-01-01",
     "end": "2027-01-01"
   },
-  "syncedAt": "2027-01-01 16:27:17 +08:00",
+  "syncedAt": "2027-01-01 16:56:49 +08:00",
   "activities": [
+    {
+      "date": "2027-01-01",
+      "startTime": "16:06:52",
+      "sport": "Run",
+      "distanceKm": 8.0297,
+      "durationSeconds": 2692,
+      "elevationGain": 28,
+      "trainingLoad": 61,
+      "stravaUrl": "https://www.strava.com/activities/21542127405",
+      "activityUrl": "https://intervals.icu/activities/i230713293"
+    },
     {
       "date": "2026-12-29",
       "startTime": "18:24:26",
@@ -6163,7 +6174,7 @@
       {
         "name": "迪卡侬EDRcf V2",
         "type": "Bike",
-        "distanceKm": 13247.387,
+        "distanceKm": 13197.691,
         "components": [
           {
             "name": "Rival飞轮",
